@@ -1,8 +1,8 @@
 # Google AI Studio 简体中文汉化包
 
-为 [Google AI Studio](https://aistudio.google.com/) 提供低开销、兼容 Angular SPA 与 Trusted Types 的简体中文 Tampermonkey（篡改猴）汉化脚本，支持 GitHub 自动检查更新。
+为 [Google AI Studio](https://aistudio.google.com/) 提供低开销、兼容 Angular SPA 与 Trusted Types 的简体中文 Tampermonkey（篡改猴）汉化脚本，支持 **词库热更新（不升脚本版本）** 与 **脚本逻辑自动更新** 双层更新机制。
 
-## 一键安装（支持自动更新）
+## 一键安装
 
 > 前置条件：浏览器已安装 [Tampermonkey（篡改猴）](https://www.tampermonkey.net/) 或兼容的用户脚本管理器（Violentmonkey / ScriptCat）。
 
@@ -11,17 +11,22 @@
 - **jsDelivr 国内镜像安装链接（备用）**：
   [点击安装（镜像）aistudio-zh-cn.user.js](https://cdn.jsdelivr.net/gh/Timk-ztls/aistudio-zh-cn@main/aistudio-zh-cn.user.js)
 
-> **从旧版手动粘贴脚本升级**：本脚本保留一致的 `@name`（`Google AI Studio 简体中文汉化`）与 `@namespace`（`https://aistudio.google.com/`）。直接点击上方安装链接后，Tampermonkey 会提示 **「升级」/「重新安装」**，确认即可覆盖旧版并保留配置，不会产生重复脚本。
+> **首次切换到词库热更新版提示**：本版脚本保持 `@version` 为 **`1.0.0`**。若之前安装过旧版脚本，请点击上方链接手动覆盖安装一次，之后所有词条更新都会通过在线词库自动热更新，无需再升脚本版本号。
 
-## 自动更新机制
+## 双层自动更新机制
 
-- 脚本头部通过 `@updateURL` 指向轻量元数据文件 [`aistudio-zh-cn.meta.js`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/aistudio-zh-cn.meta.js)（仅检查 `@version` 是否递增），通过 `@downloadURL` 指向 [`aistudio-zh-cn.user.js`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/aistudio-zh-cn.user.js)。
-- **自动更新**：Tampermonkey 默认会按周期自动检查 `.meta.js` 的版本号并在检测到更新时自动拉取或弹窗提示。
-- **手动立即更新**：打开 Tampermonkey 管理面板 → 选中「Google AI Studio 简体中文汉化」→ 点击 **「检查用户脚本更新」** 即可立刻拉取最新版本。
+### 1. 词库热更新（日常补词条，不升脚本版本号）
+- 完整词库独立托管于 [`dict/zh-CN.json`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/dict/zh-CN.json)（备用镜像：[jsDelivr](https://cdn.jsdelivr.net/gh/Timk-ztls/aistudio-zh-cn@main/dict/zh-CN.json)）。
+- 仅增删/修正词条或声明式正则规则时，**只需修改 `dict/zh-CN.json` 并推送到 `main`**，`aistudio-zh-cn.user.js` 与 `aistudio-zh-cn.meta.js` 的 `@version` 保持不变。
+- 客户端启动时先同步读取本地缓存（零闪烁），并在后台每 **10 分钟**通过 ETag 静默检查在线词库；有更新时会自动无损热替换当前页面文字。也可通过油猴菜单 **「⬇️ 立即更新在线词库」** 手动强制拉取。
+
+### 2. 脚本逻辑更新（仅改核心逻辑/权限时递增 `@version`）
+- 仅在修改脚本核心逻辑、`@grant` / `@connect` 权限或内置复杂规则函数时，递增 `aistudio-zh-cn.user.js` 的 `@version` 并运行 `node scripts/verify-and-sync.mjs --sync` 同步 [`aistudio-zh-cn.meta.js`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/aistudio-zh-cn.meta.js)。
+- Tampermonkey 会通过 `@updateURL` / `@downloadURL` 自动检查并更新脚本本体。
 
 ## 核心特性
 
-- **高质量实时词库**：基于 2026 版 Google AI Studio 实时 DOM 采集，内置 **524 条**精确 UI 词条 + **39 条**动态正则规则（另含 Build 页拆分动画标题作用域规则），覆盖左侧导航栏、顶部操作栏、对话操作条与输入框、媒体/工具菜单、右侧运行设置面板（文本 / 图像 / 视频 / 实时音频 / 决策）、模型选择面板（含说明、定价与发布日期）、安全设置弹窗、用户设置弹窗（通用 / 演练场 / 构建 / 隐私）、命令面板（`Ctrl /`）、Build 构建页、应用广场、历史记录以及信息中心子页面。
+- **高质量实时词库**：基于 2026 版 Google AI Studio 实时 DOM 采集，当前内置精简兜底词典 + 外置 [`dict/zh-CN.json`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/dict/zh-CN.json)（**524 条**精确 UI 词条 + **32 条**声明式正则规则 + **7 条**内置复杂逻辑正则规则 + Build 页拆分动画标题规则）。
 - **零内容污染**：严格跳过用户提示词、AI 回复正文（`ms-cmark-node` / `ms-text-chunk`）、思维链摘要细节、代码编辑器（Monaco / CodeMirror）、输入框内容以及自定义对话标题，同时保留模型名称与技术专有名词。
 - **图标字体安全保护**：跳过 Material Symbols / Google Symbols / `mat-icon` / `aria-hidden` 图标连字，避免文字替换掉图标。
 - **Trusted Types & Angular 安全**：全程零 `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `eval` / `new Function` / `document.write`，仅原地修改 `textNode.nodeValue`，不破坏 Angular Ivy 数据绑定。
@@ -33,17 +38,19 @@
 - **Tampermonkey 扩展菜单**：
   1. `🌐 汉化状态：已开启/已关闭` — 点击切换开关。
   2. `🔄 重新扫描并汉化当前页面` — 在页面结构懒加载后手动补扫。
-  3. `📋 采集当前页未汉化词条（复制到剪贴板）` — 提取当前页面尚未翻译的可见 UI 文本与属性，并输出到控制台，方便后续扩充词典。
+  3. `📋 采集当前页未汉化词条（复制到剪贴板）` — 提取当前页面尚未翻译的可见 UI 文本与属性，并输出到控制台，方便扩充词库。
+  4. `⬇️ 立即更新在线词库（当前：N 条）` — 绕过 10 分钟检查间隔与缓存，立即拉取并热应用最新 `dict/zh-CN.json`。
 
-## 维护与发布新版本
+## 维护与发布流程
 
-1. 编辑 `aistudio-zh-cn.user.js` 补充词条或修复规则，并递增 `@version`（例如 `1.0.1`）。
-2. 运行同步与校验脚本，自动同步 `aistudio-zh-cn.meta.js` 并检查零重复 Key、零图标连字、语法、正则与 Trusted Types 安全：
-   ```bash
-   node --check aistudio-zh-cn.user.js
-   node scripts/verify-and-sync.mjs --sync
-   ```
-3. 提交并推送至 `main` 分支，GitHub Actions CI 会自动验证，已安装脚本的 Tampermonkey 客户端即可收到更新。
+- **只更新词条（不升 `@version`）**：
+  1. 编辑 `dict/zh-CN.json`（可按需更新 `updatedAt` 字段），保持 `aistudio-zh-cn.user.js` 的 `@version` 不变。
+  2. 运行校验：`node scripts/verify-and-sync.mjs`。
+  3. 提交并推送至 `main`，已安装脚本的浏览器会自动或手动热更新词库。
+- **修改脚本逻辑（需升 `@version`）**：
+  1. 修改 `aistudio-zh-cn.user.js` 并递增 `@version`。
+  2. 运行 `node --check aistudio-zh-cn.user.js` 和 `node scripts/verify-and-sync.mjs --sync`。
+  3. 提交并推送至 `main`，GitHub Actions CI 校验通过后 Tampermonkey 客户端即可更新脚本本体。
 
 ## License
 
