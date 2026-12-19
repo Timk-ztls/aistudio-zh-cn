@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google AI Studio 简体中文汉化
 // @namespace    https://aistudio.google.com/
-// @version      1.0.0
+// @version      1.0.1
 // @description  为 Google AI Studio 提供全面、低开销、兼容 Angular SPA 与 Trusted Types 的简体中文界面汉化，支持一键切换原语言、未翻译词条采集与 GitHub 自动更新。
 // @author       Timk-ztls
 // @license      MIT

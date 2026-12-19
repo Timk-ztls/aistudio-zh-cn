@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google AI Studio 简体中文汉化
 // @namespace    https://aistudio.google.com/
-// @version      1.0.0
+// @version      1.0.1
 // @description  为 Google AI Studio 提供全面、低开销、兼容 Angular SPA 与 Trusted Types 的简体中文界面汉化，支持一键切换原语言、未翻译词条采集与 GitHub 自动更新。
 // @author       Timk-ztls
 // @license      MIT
@@ -454,6 +454,28 @@
     'Our fastest, most capable model for the Decisions API. Full native multimodality, zero output tokens.':
       '面向 Decisions API 的最快最强模型，支持原生全模态理解与零输出 Token 决策。',
     'Prompts to try': '推荐尝试',
+    // Video (Omni 1.2 Flash) 推荐示例
+    'Lock a Snorricam on a charging knight': '用 Snorricam 镜头锁定冲锋骑士',
+    'Crash-zoom out from a castaway to his island': '从荒岛求生者急拉镜头至整座孤岛',
+    'Tilt down and dolly in to a speaking archivist': '俯摇并推镜头至正在讲述的档案管理员',
+    'Ramen bar diorama, first to last frame': '拉面馆微缩景观（首尾帧生成）',
+    'Four-character conservatory scene': '四人温室花房对话场景',
+    'Hive science explainer with live callouts': '带实时标注的蜂巢科普短片',
+    // Playground (Neon) / Images (Nano Banana 3) / Decisions 推荐示例
+    'Why blue neon signs are not actually neon': '为什么蓝色霓虹灯里其实装的不是氖气',
+    "Tour the world's great vintage neon signs": '探索世界各地经典复古霓虹灯招牌',
+    'Spot what goes wrong when apps handle money': '找出应用处理金额时容易出错的地方',
+    'Simulate a phantom traffic jam in JavaScript': '用 JavaScript 模拟幽灵堵车现象',
+    'Finance Report & Explorer (Template)': '财务报告与分析浏览器（模板）',
+    'Narrated Storybook Maker (Template)': '有声绘本生成器（模板）',
+    'Chat with your CSV (Template)': '与 CSV 数据对话（模板）',
+    'Split a photo into transparent layers': '将照片拆分为多个透明图层',
+    'Cut out an object onto transparency': '精准抠出主体并保留透明背景',
+    'Generate a transparent die-cut sticker': '生成透明背景模切贴纸',
+    'Design a grounded exact-color infographic': '设计基于真实资料与精准配色的信息图',
+    'Gemini Decisions API Playground': 'Gemini Decisions API 演练场',
+    'Doorstep Parcels QA': '门口包裹质检',
+    'Speed Sketch': '极速草图',
     'Previous apps': '上一组应用',
     'Next apps': '下一组应用',
     'App pages': '应用分页',
@@ -1401,7 +1423,7 @@
     };
 
     const textLooksLikeKnownBrandOnly = (s) =>
-      /^(Google AI Studio|Google|Google Search|Gemini(\s+\w+){0,3}|Nano Banana(\s+[\d.a-zA-Z]+)?|Gemma|Lyria|Genie|Python|JavaScript|TypeScript|React|Node\.js|Angular|Kotlin|Three\.js|MCP|RPM|TPM|RPD|UTC[-+]\d+|API|SDK|JSON|SQL|CSV|PDF|Ctrl|Enter|Shift|Alt|Esc)$/i.test(
+      /^(Google AI Studio|Google|Google Search|Gemini(\s+[\w.-]+){0,4}|Nano Banana(\s+[\w.-]+){0,3}|Gemma|Lyria|Genie|Python|JavaScript|TypeScript|React|Node\.js|Angular|Kotlin|Three\.js|MCP|RPM|TPM|RPD|UTC[-+]\d+|API|SDK|JSON|SQL|CSV|PDF|Ctrl|Enter|Shift|Alt|Esc)$/i.test(
         s
       );
 
@@ -1427,6 +1449,7 @@
           if (!v) continue;
           const vt = v.trim();
           if (!vt || isNoise(vt)) continue;
+          if (/^Google 账号：/.test(vt) || /[\u4e00-\u9fa5].*[^\s@]+@[^\s@]+\.[^\s@]+/.test(vt)) continue;
           if (/[\u4e00-\u9fa5]/.test(vt) && !/[a-zA-Z]{3,}/.test(vt.replace(/API|SDK|JSON|Google|Gemini|Ctrl|Enter|Shift|Alt|Markdown|Token|Omni|Android|Kotlin|SVG|Three\.js|WebXR|SQL|Firebase|Lyria|Nano|Banana|MCP|PDF|Word|Excel|YouTube|Drive/gi, ''))) {
             continue;
           }
