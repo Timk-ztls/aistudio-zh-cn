@@ -26,7 +26,7 @@
 
 ## 核心特性
 
-- **高质量实时词库**：基于 2026 版 Google AI Studio 实时 DOM 采集，当前内置精简兜底词典 + 外置 [`dict/zh-CN.json`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/dict/zh-CN.json)（**524 条**精确 UI 词条 + **32 条**声明式正则规则 + **7 条**内置复杂逻辑正则规则 + Build 页拆分动画标题规则）。
+- **高质量实时词库**：基于 2026 版 Google AI Studio 实时 DOM 采集，当前内置精简兜底词典 + 外置 [`dict/zh-CN.json`](https://raw.githubusercontent.com/Timk-ztls/aistudio-zh-cn/main/dict/zh-CN.json)（**525 条**精确 UI 词条 + **32 条**声明式正则规则 + **7 条**内置复杂逻辑正则规则 + Build 页拆分动画标题规则）。
 - **零内容污染**：严格跳过用户提示词、AI 回复正文（`ms-cmark-node` / `ms-text-chunk`）、思维链摘要细节、代码编辑器（Monaco / CodeMirror）、输入框内容以及自定义对话标题，同时保留模型名称与技术专有名词。
 - **图标字体安全保护**：跳过 Material Symbols / Google Symbols / `mat-icon` / `aria-hidden` 图标连字，避免文字替换掉图标。
 - **Trusted Types & Angular 安全**：全程零 `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `eval` / `new Function` / `document.write`，仅原地修改 `textNode.nodeValue`，不破坏 Angular Ivy 数据绑定。
